@@ -1,0 +1,10 @@
+build/
+.vscode/
+.vs/
+*.exe
+*.o
+*.obj
+
+# Third-party font, not redistributable here (see README)
+*.TTF
+*.ttf

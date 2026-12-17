@@ -39,7 +39,7 @@ int main()
     
     std::array<std::array<Sadrzaj, VISINA_MAPE>, SIRINA_MAPE> mapa{};
 
-    // sf::Event event;
+    sf::Event event;
     sf::Clock clock;
     sf::Clock timer; //za bjezanje duhova
 
@@ -64,6 +64,7 @@ int main()
     bool bijeg = false;
 
     while(1 == prozor.isOpen()){
+        while (prozor.pollEvent(event)) if (event.type == sf::Event::Closed) return 0;
         if(br_zivota == 0) break;
         sf::Time elapsed = clock.restart();
         sf::Time frameTime = sf::seconds(1.0f / brzina_ovjezavanja);
@@ -75,6 +76,7 @@ int main()
             ispisPocetak(prozor);
             prozor.display();
             while (1) {
+                if (prozor.pollEvent(event) && event.type == sf::Event::Closed) return 0;
                 if (1 == sf::Keyboard::isKeyPressed(sf::Keyboard::Return))
                 {
                     pocetak = false;
@@ -117,6 +119,7 @@ int main()
         }
         if (kolizija) {
             while (1) {
+                if (prozor.pollEvent(event) && event.type == sf::Event::Closed) return 0;
                 if (1 == sf::Keyboard::isKeyPressed(sf::Keyboard::Return))
                 {
                     mapa = procesiraj_skicu(skica_mape, pacman, pozicije_duhova);
@@ -131,6 +134,7 @@ int main()
             brzina_ovjezavanja += 20;
             if(scatter > 3) scatter -= 3;
             while(1){
+                if (prozor.pollEvent(event) && event.type == sf::Event::Closed) return 0;
                 if (1 == sf::Keyboard::isKeyPressed(sf::Keyboard::Return))
                 {
                     mapa = procesiraj_skicu(skica_mape, pacman, pozicije_duhova);

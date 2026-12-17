@@ -81,7 +81,7 @@ bool Pacman::update(std::array<std::array<Sadrzaj, VISINA_MAPE>, SIRINA_MAPE>& m
     int stari_smjer = smjer;
     bool dostupno = true;
     //treba napravit da se ponudi samo ono kaj moze napravit pomak tak da nema zadrske
-    if(pozicija.x + brzina <  VISINA_MAPE * VELICINA_POLJA - VELICINA_POLJA)
+    if(pozicija.x + brzina <  SIRINA_MAPE * VELICINA_POLJA - VELICINA_POLJA)
     {
         if(mapa[(pozicija.x + brzina + VELICINA_POLJA - 1) / VELICINA_POLJA][pozicija.y / VELICINA_POLJA] == Sadrzaj::Zid){
             dostupno = false;
@@ -117,7 +117,7 @@ bool Pacman::update(std::array<std::array<Sadrzaj, VISINA_MAPE>, SIRINA_MAPE>& m
     // else if(smjer == 3) smjer = 0;
     dostupno = true;
 
-    if(pozicija.y + brzina <  SIRINA_MAPE * VELICINA_POLJA - VELICINA_POLJA)
+    if(pozicija.y + brzina <  VISINA_MAPE * VELICINA_POLJA - VELICINA_POLJA)
     {
         //za dolje moramo provjerit i prolaz
         if(mapa[(pozicija.x / VELICINA_POLJA)][((pozicija.y + brzina + VELICINA_POLJA - 1) / VELICINA_POLJA)] == Sadrzaj::Zid || mapa[(pozicija.x / VELICINA_POLJA)][((pozicija.y + brzina + VELICINA_POLJA - 1) / VELICINA_POLJA)] == Sadrzaj::Prolaz){
@@ -245,8 +245,8 @@ bool Pacman::update(std::array<std::array<Sadrzaj, VISINA_MAPE>, SIRINA_MAPE>& m
                     break;
                 }
             }
-            if (pozicija.y >= SIRINA_MAPE * VELICINA_POLJA - VELICINA_POLJA) {
-                pozicija.y = SIRINA_MAPE * VELICINA_POLJA - VELICINA_POLJA;
+            if (pozicija.y >= VISINA_MAPE * VELICINA_POLJA - VELICINA_POLJA) {
+                pozicija.y = VISINA_MAPE * VELICINA_POLJA - VELICINA_POLJA;
                 smjer = 0;
             }
     }

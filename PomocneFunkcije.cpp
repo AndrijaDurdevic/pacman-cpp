@@ -93,8 +93,8 @@ void nacrtaj_mapu(const std::array<std::array<Sadrzaj, VISINA_MAPE>, SIRINA_MAPE
 {
     sf::Sprite sprite;
 
-	sf::Texture texture;
-	texture.loadFromFile("Map" + std::to_string(VELICINA_POLJA) + ".png");
+	static sf::Texture texture;
+	if (texture.getSize().x == 0) texture.loadFromFile("Map" + std::to_string(VELICINA_POLJA) + ".png");
     
     sprite.setTexture(texture);
 
@@ -191,8 +191,8 @@ bool pobjeda(const std::array<std::array<Sadrzaj, VISINA_MAPE>, SIRINA_MAPE>& ma
 }
 
 void ispisPobjeda(sf::RenderWindow& prozor){
-    sf::Font font;
-    font.loadFromFile("INVASION2000.TTF");
+    static sf::Font font;
+    if (font.getInfo().family.empty()) font.loadFromFile("INVASION2000.TTF");
     sf::Text victory;
     victory.setFont(font);
     std::string text = "  Victory!\nNext level?";
@@ -207,8 +207,8 @@ void ispisPobjeda(sf::RenderWindow& prozor){
 }
 
 void ispisTryAgain(sf::RenderWindow& prozor){
-    sf::Font font;
-    font.loadFromFile("INVASION2000.TTF");
+    static sf::Font font;
+    if (font.getInfo().family.empty()) font.loadFromFile("INVASION2000.TTF");
     sf::Text victory;
     victory.setFont(font);
     std::string text = "Try again?";
@@ -220,8 +220,8 @@ void ispisTryAgain(sf::RenderWindow& prozor){
 }
 
 void ispisGameOver(sf::RenderWindow& prozor){
-    sf::Font font;
-    font.loadFromFile("INVASION2000.TTF");
+    static sf::Font font;
+    if (font.getInfo().family.empty()) font.loadFromFile("INVASION2000.TTF");
     sf::Text victory;
     victory.setFont(font);
     std::string text = "GAME OVER";
@@ -233,8 +233,8 @@ void ispisGameOver(sf::RenderWindow& prozor){
 }
 
 void ispisPocetak(sf::RenderWindow& prozor){
-        sf::Font font;
-        font.loadFromFile("INVASION2000.TTF");
+        static sf::Font font;
+        if (font.getInfo().family.empty()) font.loadFromFile("INVASION2000.TTF");
         sf::Text pacman;
         pacman.setFont(font);
         std::string text = "PAC\nMAN";
@@ -246,8 +246,8 @@ void ispisPocetak(sf::RenderWindow& prozor){
 }
 
 void ispisZivoti(sf::RenderWindow& prozor, int br_zivota){
-        sf::Font font;
-        font.loadFromFile("INVASION2000.TTF");
+        static sf::Font font;
+        if (font.getInfo().family.empty()) font.loadFromFile("INVASION2000.TTF");
         sf::Text zivoti;
         zivoti.setFont(font);
         std::ostringstream oss;
@@ -261,8 +261,8 @@ void ispisZivoti(sf::RenderWindow& prozor, int br_zivota){
 }
 
 void ispisHighScore(sf::RenderWindow& prozor, int HIGH_SCORE){
-        sf::Font font;
-        font.loadFromFile("INVASION2000.TTF");
+        static sf::Font font;
+        if (font.getInfo().family.empty()) font.loadFromFile("INVASION2000.TTF");
         sf::Text zivoti;
         zivoti.setFont(font);
         std::ostringstream oss;

@@ -88,12 +88,12 @@ void Ghost::draw(sf::RenderWindow& prozor)
 {
     sf::Sprite tjelo;
     sf::Sprite oci;
-    sf::Texture texture;
+    static sf::Texture texture;
 
     tjelo.setPosition(pozicija.x, pozicija.y);
     oci.setPosition(pozicija.x, pozicija.y);
 
-    texture.loadFromFile("Ghost" + std::to_string(VELICINA_POLJA) + ".png");
+    if (texture.getSize().x == 0) texture.loadFromFile("Ghost" + std::to_string(VELICINA_POLJA) + ".png");
 
     tjelo.setTexture(texture);
     tjelo.setTextureRect(sf::IntRect(VELICINA_POLJA, 0, VELICINA_POLJA, VELICINA_POLJA));

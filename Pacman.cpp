@@ -22,11 +22,11 @@ void Pacman::init()
 void Pacman::draw(sf::RenderWindow& prozor)
 {
     sf::Sprite sprite;
-    sf::Texture texture;
+    static sf::Texture texture;
 
     sprite.setPosition(pozicija.x, pozicija.y);
 
-    texture.loadFromFile("Pacman" + std::to_string(VELICINA_POLJA) + ".png");
+    if (texture.getSize().x == 0) texture.loadFromFile("Pacman" + std::to_string(VELICINA_POLJA) + ".png");
 
     sprite.setTexture(texture);
     //animacija
